@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question for You ❤️</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-color: #ff69b4;
+    --secondary-color: #ffc0cb;
+    --background-gradient: linear-gradient(135deg, #ffe4ec 0%, #ffd6e0 100%);
+    --text-color: #333;
+    --font-family: 'Sarabun', 'Pacifico', cursive, sans-serif;
+    --heart-color: #ff69b4;
+    --heart-shadow: 0 2px 8px rgba(255, 105, 180, 0.2);
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-family);
+    color: var(--text-color);
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--background-gradient);
+    position: relative;
+  }
+  /* หัวใจตกแต่งพื้นหลัง */
+  .floating-heart {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: var(--heart-color);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: var(--heart-shadow);
+    animation: floatHeart 6s infinite ease-in-out;
+    opacity: 0.7;
+    z-index: 0;
+  }
+  .floating-heart:nth-child(1) { left: 10vw; top: 15vh; animation-delay: 0s; }
+  .floating-heart:nth-child(2) { left: 80vw; top: 10vh; animation-delay: 1s; }
+  .floating-heart:nth-child(3) { left: 20vw; top: 80vh; animation-delay: 2s; }
+  .floating-heart:nth-child(4) { left: 70vw; top: 70vh; animation-delay: 3s; }
+  .floating-heart:nth-child(5) { left: 50vw; top: 50vh; animation-delay: 4s; }
+  @keyframes floatHeart {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.2); }
+  }
+  .frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 5px solid var(--primary-color);
+    border-radius: 30px;
+    padding: 2.5rem 2rem 2rem 2rem;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1;
+    position: relative;
+  }
+  .frame:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(255, 105, 180, 0.25);
+  }
+  h1 {
+    font-size: 2.7rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 8px #ffd6e0;
+    font-family: 'Pacifico', cursive;
+    letter-spacing: 2px;
+  }
+  img {
+    max-width: 260px;
+    height: auto;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.15);
+    border: 3px solid #ffc0cb;
+    background: #fff0f6;
+  }
+  .btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .btn {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    padding: 14px 32px;
+    cursor: pointer;
+    border: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ff69b4 0%, #ffc0cb 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 105, 180, 0.15);
+    position: relative;
+  }
+  .btn:after {
+    content: '💖';
+    position: absolute;
+    right: -2.2em;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2em;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .btn:hover {
+    background: linear-gradient(90deg, #ffc0cb 0%, #ff69b4 100%);
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.25);
+    text-shadow: 1px 1px 8px #ffd6e0;
+  }
+  .yes-btn { background: linear-gradient(90deg, #ff69b4 0%, #ffc0cb 100%); }
+  .no-btn { background: linear-gradient(90deg, #ccc 0%, #ffc0cb 100%); color: #555; }
+  .love-btn {
+    background: linear-gradient(90deg, #ff69b4 0%, #ffb6b9 100%);
+    color: white;
+    font-size: 2rem !important;
+    padding: 20px 40px;
+    box-shadow: 0 4px 16px rgba(255, 105, 180, 0.25);
+  }
+  .message-box {
+    border: 3px dashed var(--primary-color);
+    padding: 24px;
+    margin-top: 24px;
+    font-size: 1.7rem;
+    background: linear-gradient(90deg, #fff0f6 0%, #ffe4ec 100%);
+    border-radius: 18px;
+    font-weight: 700;
+    color: #d72660;
+    box-shadow: 0 2px 12px rgba(255, 182, 193, 0.15);
+    font-family: 'Pacifico', cursive;
+  }
+  @media (max-width: 600px) {
+    .frame {
+      width: 95%;
+      padding: 1rem;
+    }
+    h1 {
+      font-size: 2rem;
+    }
+    .btn {
+      font-size: 1.1rem;
+      padding: 10px 18px;
+    }
+    .message-box {
+      font-size: 1.2rem;
+      padding: 16px;
+    }
+    img {
+      max-width: 180px;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- หัวใจตกแต่งพื้นหลัง -->
+<div class="floating-heart"></div>
+<div class="floating-heart"></div>
+<div class="floating-heart"></div>
+<div class="floating-heart"></div>
+<div class="floating-heart"></div>
+<audio id="background-music" autoplay loop>
+  <source src="love_music.mp3" type="audio/mpeg">
+</audio>
+<div class="frame animate__animated animate__zoomIn" id="mainFrame">
+  <h1 id="question">คุณรักเค้าไหม? 💖</h1>
+  <img id="gif" src="https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif" alt="cute gif">
+  <div class="btn-container" id="btnContainer"></div>
+</div>
+<script>
+  const gifElement = document.getElementById('gif');
+  const questionElement = document.getElementById('question');
+  const btnContainer = document.getElementById('btnContainer');
+  const frameElement = document.getElementById('mainFrame');
+  let yesBtnSize = 1.2;
+  let noCount = 0;
+
+  const gifs = [
+    "https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif",
+    "https://media.tenor.com/lJCtckY987wAAAAM/sad-orange-cat-sad-cat.gif",
+    "https://media.tenor.com/kxmhnMXKaRkAAAA1/meanie-cat-cat-meanie.webp",
+    "https://media1.tenor.com/m/UvCf9qDr54cAAAAd/sahnap-cat.gif",
+    "https://media.tenor.com/dgkEZcp7WDcAAAAM/sad-cry.gif",
+    "https://media.tenor.com/uve2bxPgGNsAAAAM/upset-crying-cat-meme.gif"
+  ];
+
+  function createButtons() {
+    btnContainer.innerHTML = `
+      <button class="btn yes-btn" id="yesBtn">รักก 💕</button>
+      <button class="btn no-btn" id="noBtn">ม่าย 😢</button>
+    `;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    yesBtn.addEventListener('click', yesClick);
+    noBtn.addEventListener('click', noClick);
+  }
+
+  function resetPage() {
+    noCount = 0;
+    yesBtnSize = 1.2;
+    questionElement.textContent = "คุณรักเค้าไหม? 💖";
+    gifElement.src = "https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif";
+    frameElement.className = 'frame animate__animated animate__zoomIn';
+    createButtons();
+  }
+
+  function yesClick() {
+    gifElement.src = "https://media1.tenor.com/m/ziky0pQTVYUAAAAC/little-cute.gif";
+    questionElement.textContent = "เย่ๆ รักเธอที่สุดเยย 💗";
+    frameElement.className = 'frame animate__animated animate__tada';
+    btnContainer.innerHTML = `<button class="btn home-btn" id="homeBtn">Home 🏠</button>`;
+    document.getElementById('homeBtn').addEventListener('click', resetPage);
+  }
+
+  function noClick() {
+    const yesBtn = document.getElementById('yesBtn');
+    yesBtnSize += 0.5;
+    yesBtn.style.fontSize = `${yesBtnSize}rem`;
+    noCount++;
+    if (noCount < gifs.length) {
+      gifElement.src = gifs[noCount];
+    }
+    if (noCount >= gifs.length - 1) {
+      const noBtn = document.getElementById('noBtn');
+      if (noBtn) noBtn.remove();
+      yesBtn.textContent = "ร้ากกกกกกกกกกกกก ❤️";
+      yesBtn.classList.add('love-btn', 'animate__animated', 'animate__heartBeat', 'animate__infinite');
+      yesBtn.removeEventListener('click', yesClick);
+      yesBtn.addEventListener('click', loveClick);
+    }
+  }
+
+  function loveClick() {
+    gifElement.src = "https://media1.tenor.com/m/WkGo2pRdNEUAAAAC/love-heart.gif";
+    frameElement.className = 'frame animate__animated animate__bounceIn';
+    questionElement.innerHTML = `<div class="message-box animate__animated animate__fadeInUp">เย่ๆๆๆๆ!!! รักเหมือนกาน สุขสันต์วันครบรอบ5เดือนน้า 💞</div>`;
+    btnContainer.innerHTML = `<button class="btn home-btn" id="homeBtn">Home 🏠</button>`;
+    document.getElementById('homeBtn').addEventListener('click', resetPage);
+  }
+  
+  createButtons();
+
+  // ให้เพลงเล่นเมื่อผู้ใช้คลิกที่หน้าเว็บ
+  document.body.addEventListener('click', function() {
+    var bgMusic = document.getElementById('background-music');
+    if (bgMusic) {
+      bgMusic.play();
+    }
+  });
+</script>
+</body>
+</html>
